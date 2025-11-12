@@ -1,0 +1,146 @@
+/* ===============================
+   PÁGINA DE CONTATO - REWORK CIRCULAR
+   =============================== */
+
+/* HERO */
+.contato-hero {
+  background: transparent;
+  padding: calc(4.375rem + 2rem) 2rem 3rem;
+  text-align: center;
+}
+
+.contato-intro {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.contato-hero h1 {
+  color: var(--verde-principal);
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+}
+
+.contato-hero p {
+  color: var(--dark);
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+/* SEÇÃO DO FORMULÁRIO */
+.contato-form-section {
+  background: rgba(46, 139, 87, 0.03);
+  padding: 3rem 2rem 5rem;
+}
+
+.contato-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* FORMULÁRIO */
+.contato-form {
+  background-color: var(--branco);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  flex: 2;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--dark);
+  font-weight: 600;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  font-family: var(--font-principal);
+  transition: border-color 0.2s ease;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--verde-principal);
+  outline: none;
+}
+
+/* BOTÃO */
+.btn-primary {
+  background-color: var(--verde-principal);
+  color: var(--branco);
+  border: none;
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.btn-primary:hover {
+  background-color: #26724a;
+  transform: scale(1.03);
+}
+
+/* BLOCO DE INFORMAÇÕES */
+.contato-info {
+  text-align: center;
+  flex: 1;
+}
+
+.contato-info h2 {
+  color: var(--azul-tech);
+  margin-bottom: 1rem;
+}
+
+.contato-info p {
+  color: var(--dark);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.contato-info a {
+  color: var(--verde-principal);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.contato-info a:hover {
+  text-decoration: underline;
+}
+
+/* RESPONSIVIDADE */
+@media (min-width: 810px) {
+  .contato-content {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .btn-primary {
+    width: auto;
+  }
+
+  .contato-hero h1 {
+    font-size: 2.6rem;
+  }
+
+  .contato-hero p {
+    font-size: 1.05rem;
+  }
+}

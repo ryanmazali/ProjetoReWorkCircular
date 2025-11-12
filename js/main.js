@@ -40,3 +40,95 @@ faqItems.forEach(item => {
     answer.style.display = isOpen ? "none" : "block";
   })
 })
+
+
+const inputNome = document.querySelector('#nome')
+const inputAssunto = document.querySelector('#assunto')
+const inputMensagem = document.querySelector('#mensagem') 
+const inputEmail = document.querySelector("#email")
+const errorEmail = document.querySelector("#error-email")
+const form = document.querySelector("#form-contato")
+const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const btnEnviar = document.querySelector('.btn-enviar')
+
+function validateNome() {
+    const isValid = inputNome.value
+    return isValid
+}
+
+function validateEmail() {
+    const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    const isValid = regexEmail.test(inputEmail.value.trim())
+    return isValid
+}
+
+function validateAssunto() {
+    const isValid = inputAssunto.value
+    return isValid
+}
+
+function validateMensagem() {
+    const isValid = inputMensagem.value
+    return isValid
+}
+
+inputNome.addEventListener("blur", validateNome)
+inputAssunto.addEventListener("blur", validateAssunto)
+inputEmail.addEventListener("blur", validateEmail)
+inputMensagem.addEventListener("blur", validateMensagem)
+
+function validateForm() {
+    const isNomeValid = validateNome()
+    const isEmailValid = validateEmail()
+    const isAssuntoValid = validateAssunto()
+    const isMensagemValid = validateMensagem()
+
+    btnEnviar.disabled = !(isNomeValid && isAssuntoValid && isEmailValid && isMensagemValid)
+}
+
+
+// Mostra/oculta o erro enquanto digita
+inputEmail.addEventListener("input", (event) => {
+    const isValid = regexEmail.test(event.target.value.trim())
+    if (isValid) {
+      errorEmail.classList.remove("show")
+    } else {
+      errorEmail.classList.add("show")
+    }
+})
+
+// Remove mensagem ao sair do campo (blur)
+inputEmail.addEventListener("blur", () => {
+    const value = inputEmail.value.trim()
+    if (value === "" || regexEmail.test(value)) {
+      errorEmail.classList.remove("show")
+    }
+})
+
+
+form.addEventListener("submit", (event) => {
+    event.preventDefault() 
+
+    
+    const isNomeValid = validateNome()
+    const isEmailValid = validateEmail()
+    const isAssuntoValid = validateAssunto()
+    const isMensagemValid = validateMensagem()
+
+    
+    if (isNomeValid && isEmailValid && isAssuntoValid && isMensagemValid) {
+        alert("Formulário enviado com sucesso!")
+        const objForm = {
+            name: inputNome.value.trim(),
+            email: inputEmail.value.trim(),
+            assunto: inputAssunto.value.trim(),
+            mensagem: inputMensagem.value.trim()
+        }
+        console.log("Formulário enviado", objForm)
+        form.reset();
+        validateForm()
+
+    } else {
+        alert("Por favor, preencha todos os campos corretamente antes de enviar.");
+    }
+})
