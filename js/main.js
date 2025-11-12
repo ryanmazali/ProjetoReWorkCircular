@@ -132,3 +132,16 @@ form.addEventListener("submit", (event) => {
         alert("Por favor, preencha todos os campos corretamente antes de enviar.");
     }
 })
+
+
+document.getElementById("formUsuario").addEventListener("submit", function(e) {
+    e.preventDefault()
+    window.location.href = "dashboard_usuario.html"
+})
+
+document.querySelectorAll(".app-nav li").forEach(li => {
+    li.addEventListener("click", () => {
+        document.querySelectorAll(".app-nav li").forEach(a => a.classList.remove("active"))
+        li.classList.add("active")
+    })
+})
