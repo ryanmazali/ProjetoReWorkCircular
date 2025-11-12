@@ -1,0 +1,213 @@
+/* ===============================
+   PÁGINA SOBRE O PROJETO - REWORK CIRCULAR
+   =============================== */
+
+/* ---------- SEÇÃO HERO ---------- */
+.sobre-hero {
+  background: transparent;
+  padding: calc(4.375rem + 2rem) 2rem 3rem;
+}
+
+.sobre-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.sobre-texto {
+  max-width: 36rem;
+  text-align: center;
+}
+
+.sobre-texto h1 {
+  font-size: 2.2rem;
+  color: var(--verde-principal);
+  margin-bottom: 1rem;
+}
+
+.sobre-texto h1 span {
+  color: var(--azul-tech);
+}
+
+.sobre-texto p {
+  font-size: 1rem;
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+.sobre-imagem img {
+  width: 100%;
+  max-width: 26rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- SEÇÃO DESCRIÇÃO ---------- */
+.sobre-descricao {
+  background: transparent;
+  padding: 4rem 2rem;
+  text-align: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.226);
+}
+
+.sobre-descricao h2 {
+  color: var(--verde-principal);
+  margin-bottom: 1rem;
+  font-size: 1.6rem;
+}
+
+.sobre-descricao p {
+  color: var(--dark);
+  line-height: 1.6;
+  max-width: 900px;
+  margin: 0 auto 1rem;
+}
+
+/* ---------- SEÇÃO TECNOLOGIAS ---------- */
+.sobre-tecnologias {
+  padding: 4rem 2rem;
+  background: transparent;
+  text-align: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.sobre-tecnologias h2 {
+  color: var(--azul-tech);
+  margin-bottom: 2rem;
+  font-size: 1.6rem;
+}
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.tech-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+  padding: 1.5rem;
+  text-align: left;
+}
+
+.tech-card h3 {
+  color: var(--verde-principal);
+  margin-bottom: 0.5rem;
+}
+
+/* ---------- SEÇÃO IMPACTO ---------- */
+.sobre-impacto {
+  background: transparent;
+  text-align: center;
+  padding: 4rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  border-radius: 0 0 16px 16px;
+}
+
+.sobre-impacto h2 {
+  color: var(--verde-principal);
+  margin-bottom: 1rem;
+  font-size: 1.6rem;
+}
+
+.sobre-impacto p {
+  max-width: 800px;
+  margin: 0 auto 1.5rem;
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+.sobre-impacto ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+}
+
+.sobre-impacto li {
+  color: var(--cinza);
+  margin-bottom: 0.6rem;
+}
+
+/* ===============================
+   RESPONSIVIDADE
+   =============================== */
+
+/* ---------- TELAS GRANDES (>=810px) ---------- */
+@media (min-width: 810px) {
+  /* HERO */
+  .sobre-content {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    text-align: left;
+  }
+
+  .sobre-texto {
+    flex: 1;
+    text-align: left;
+  }
+
+  .sobre-imagem {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .sobre-imagem img {
+    max-width: 28rem;
+  }
+
+  /* GRID TECNOLOGIAS */
+  .tech-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .tech-card:last-child {
+    grid-column: 1 / -1; /* ocupa toda a linha */
+  }
+
+  /* IMPACTO */
+  .impacto-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .sobre-impacto p,
+  .sobre-impacto ul {
+    max-width: 700px;
+  }
+
+  /* TEXTOS CENTRADOS EM BLOCO */
+  .sobre-descricao,
+  .sobre-tecnologias {
+    text-align: center;
+  }
+}
+
+/* ---------- DESKTOP MAIOR (>=1200px) ---------- */
+@media (min-width: 1200px) {
+  .sobre-texto h1 {
+    font-size: 2.6rem;
+  }
+
+  .sobre-descricao h2,
+  .sobre-tecnologias h2,
+  .sobre-impacto h2 {
+    font-size: 1.8rem;
+  }
+}
