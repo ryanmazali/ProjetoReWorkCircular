@@ -6,13 +6,14 @@
 /* ====== MOBILE FIRST ====== */
 .hero {
   background: transparent;
-  min-height: calc(100vh - 4.375rem); /* ocupa a tela sem somar o header fixo */
+  min-height: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 4.875rem 2rem;
+  padding: calc(4.375rem + 1.5rem) 2rem 3rem;
   text-align: center;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.226);
 }
 
 .hero-content {
@@ -127,6 +128,7 @@
     justify-content: space-between;
     align-items: center;
     gap: 2rem;
+    margin: 0;
   }
 
   .hero-text {
