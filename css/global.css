@@ -1,0 +1,40 @@
+/* 1. Definição das Cores e Fontes */
+:root {
+    --verde-principal: #2E8B57; 
+    --azul-tech: #1A73E8;   
+    --fundo-claro: #f7f7f7; 
+    --dark: #1c1c1c;    
+    --branco: #ffffff;  
+    --cinza: #555;
+    --font-principal: 'Inter', 'Roboto', Arial, sans-serif;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-principal);
+}
+
+body {
+  background: linear-gradient(180deg, #ffffff 0%, #eef6f0 30%, #e8f3ff 100%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: var(--dark);
+  font-family: var(--font-principal);
+  margin: 0;
+  padding: 0;
+}
+
+
+a {
+    text-decoration: none;
+    color: inherit; 
+}
+
+ul {
+    list-style: none;
+}
+
