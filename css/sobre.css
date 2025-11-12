@@ -139,6 +139,52 @@
 }
 
 /* ===============================
+   SEÇÃO FINAL - CHAMADA PARA ODS
+   =============================== */
+
+.sobre-ods {
+  background: rgba(26, 115, 232, 0.05);
+  padding: 4rem 2rem;
+  text-align: center;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.ods-call-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.sobre-ods h2 {
+  color: var(--azul-tech);
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.sobre-ods p {
+  color: var(--dark);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  font-size: 1rem;
+}
+
+.sobre-ods .btn {
+  display: inline-block;
+  padding: 1rem 1.8rem;
+  border-radius: 8px;
+  background-color: var(--verde-principal);
+  color: var(--branco);
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  box-shadow: 0 3px 8px rgba(46, 139, 87, 0.2);
+}
+
+.sobre-ods .btn:hover {
+  background-color: #26724a;
+  transform: scale(1.03);
+}
+
+/* ===============================
    RESPONSIVIDADE
    =============================== */
 
@@ -180,7 +226,7 @@
   }
 
   /* IMPACTO */
-  .impacto-content {
+  .sobre-impacto-content {
     text-align: center;
     display: flex;
     flex-direction: column;
@@ -196,6 +242,14 @@
   .sobre-descricao,
   .sobre-tecnologias {
     text-align: center;
+  }
+
+  .sobre-ods h2 {
+    font-size: 2rem;
+  }
+
+  .sobre-ods p {
+    font-size: 1.05rem;
   }
 }
 
