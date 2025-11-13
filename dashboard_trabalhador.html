@@ -7,82 +7,206 @@
     <link rel="stylesheet" href="css/index.css">
 </head>
 <body>
-    <main class="dashboard">
-        <!-- MINI PERFIL -->
-        <section class="user-header">
-            <div class="user-info">
-                <img src="assets/user-foto.png" class="user-photo" alt="foto usuário">
-                <div>
-                    <h2>Olá, João!</h2>
-                    <p>Área de interesse: Reciclagem</p>
-                </div>
-            </div>
-        </section>
-        <!-- DASHBOARD -->
-        <section class="dashboard-content">
-            <!-- Cursos Recomendados -->
-            <div class="section-block">
-                <h3>Cursos Recomendados</h3>
-                <div class="card">
-                    <h4>Introdução à Economia Circular</h4>
-                    <p>Curso iniciante • 2h</p>
-                    <button class="btn-card">Começar curso</button>
-                </div>
-                <div class="card">
-                    <h4>Trabalhando em Cooperativas</h4>
-                    <p>Curso rápido • 1h</p>
-                    <button class="btn-card">Começar curso</button>
-                </div>
-            </div>
-            <!-- Cursos em andamento -->
-            <div class="section-block">
-                <h3>Em Andamento</h3>
-                <div class="card progresso">
-                    <div class="progresso-info">
-                        <h4>Logística Reversa</h4>
-                        <p>67% concluído</p>
-                    </div>
-                    <div class="progresso-bar">
-                        <div class="progresso-fill" style="width: 67%;"></div>
-                    </div>
-                </div>
-                <div class="card progresso">
-                    <div class="progresso-info">
-                        <h4>Gestão Ambiental Básica</h4>
-                        <p>34% concluído</p>
-                    </div>
-                    <div class="progresso-bar">
-                        <div class="progresso-fill" style="width: 34%;"></div>
-                    </div>
-                </div>
-            </div>
-            <!-- Vagas de Emprego -->
-            <div class="section-block">
-                <h3>Vagas de Emprego</h3>
-                <div class="card">
-                    <h4>Auxiliar de Triagem</h4>
-                    <p>Cooperativa Verde • SP</p>
-                    <button class="btn-card-outline">Ver vaga</button>
-                </div>
-                <div class="card">
-                    <h4>Operador de Reciclagem</h4>
-                    <p>EcoFort • SP</p>
-                    <button class="btn-card-outline">Ver vaga</button>
-                </div>
-            </div>
-        </section>
-    </main>
+    <div class="dashboard-layout theme-trabalhador">
+        
+        <!-- Overlay para fechar menu mobile -->
+        <div class="overlay" id="overlay"></div>
 
-<!-- NAV (ul-based, como você pediu) -->
-    <nav class="app-nav">
-        <ul>
-            <li class="active"><img src="assets/home-green.svg"><span>Home</span></li>
-            <li><img src="assets/book-open-svgrepo-com.svg"><span>Cursos</span></li>
-            <li><img src="assets/work.svg"><span>Vagas</span></li>
-            <li><img src="assets/user-id-svgrepo-com.svg"><span>Perfil</span></li>
-        </ul>
-    </nav>
-<script src="js/main.js"></script>
+        <!-- Barra Lateral (Sidebar) -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <span data-lucide="leaf"></span> <!-- Ícone verde -->
+                <span class="sidebar-header-title">
+                    <img src="assets/logo_rework-final.png" alt="Logo ReWork">
+                </span>
+            </div>
+            
+            <ul class="sidebar-nav">
+                <li>
+                    <a href="#" class="sidebar-link active">
+                        <i data-lucide="home"></i>
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="sidebar-link">
+                        <i data-lucide="book-open"></i>
+                        <span>Cursos</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="sidebar-link">
+                        <i data-lucide="briefcase"></i>
+                        <span>Vagas</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="sidebar-link">
+                        <i data-lucide="user"></i>
+                        <span>Perfil</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <ul class="sidebar-footer">
+                <li>
+                    <a href="#" class="sidebar-link">
+                        <i data-lucide="settings"></i>
+                        <span>Configurações</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="sidebar-link">
+                        <i data-lucide="log-out"></i>
+                        <span><a href="index.html">Log Out</a></span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Wrapper de Conteúdo (Header + Main) -->
+        <div class="content-wrapper">
+            
+            <!-- Header (Cabeçalho Superior) -->
+            <header class="header-coop">
+                <!-- Botão Menu Mobile -->
+                <button class="header-menu-btn" id="menu-btn" aria-label="Abrir menu">
+                    <i data-lucide="menu" style="width: 24px; height: 24px;"></i>
+                </button>
+                
+                <div>
+                    <img class="logo-mobile-coop" src="assets/logo_rework-final.png" alt="">
+                </div>
+                
+                
+                <div class="user-avatar">
+                    <span><a href="index.html">Log Out</a></span>
+                </div>
+            </header>
+            <main class="main-content">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-card-icon">
+                            <i data-lucide="book-open"></i>
+                        </div>
+                        <div class="stat-card-info">
+                            <p class="stat-card-info-title">Cursos Concluídos</p>
+                            <p class="stat-card-info-value">4</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-icon">
+                            <i data-lucide="briefcase"></i>
+                        </div>
+                        <div class="stat-card-info">
+                            <p class="stat-card-info-title">Vagas Aplicadas</p>
+                            <p class="stat-card-info-value">2</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-icon">
+                            <i data-lucide="trending-up"></i>
+                        </div>
+                        <div class="stat-card-info">
+                            <p class="stat-card-info-title">Progresso Médio</p>
+                            <p class="stat-card-info-value">50%</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 2. Grid Principal (Cursos e Vagas) -->
+                <!-- 
+                  Usando as classes .section-block, .card, etc. 
+                  que você já tem no seu CSS global
+                -->
+                <div class="main-grid">
+
+                    <!-- Coluna 1 do Grid (Layout de 1200px) -->
+                    <div class="main-grid-col-1">
+                        
+                        <!-- Cursos em andamento -->
+                        <div class="section-block">
+                            <h3>Em Andamento</h3>
+                            <div class="card progresso">
+                                <div class="progresso-info">
+                                    <h4>Logística Reversa</h4>
+                                    <p>67% concluído</p>
+                                </div>
+                                <div class="progresso-bar">
+                                    <div class="progresso-fill" style="width: 67%;"></div>
+                                </div>
+                            </div>
+                            <div class="card progresso">
+                                <div class="progresso-info">
+                                    <h4>Gestão Ambiental Básica</h4>
+                                    <p>34% concluído</p>
+                                </div>
+                                <div class="progresso-bar">
+                                    <div class="progresso-fill" style="width: 34%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cursos Recomendados -->
+                        <div class="section-block">
+                            <h3>Cursos Recomendados</h3>
+                            <div class="card">
+                                <h4>Introdução à Economia Circular</h4>
+                                <p>Curso iniciante • 2h</p>
+                                <button class="btn-card">Começar curso</button>
+                            </div>
+                            <div class="card">
+                                <h4>Trabalhando em Cooperativas</h4>
+                                <p>Curso rápido • 1h</p>
+                                <button class="btn-card">Começar curso</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna 2 do Grid (Layout de 1200px) -->
+                    <div class="main-grid-col-2">
+                        <!-- Vagas de Emprego -->
+                        <div class="section-block">
+                            <h3>Vagas de Emprego</h3>
+                            <div class="card">
+                                <h4>Auxiliar de Triagem</h4>
+                                <p>Cooperativa Verde • SP</p>
+                                <button class="btn-card-outline">Ver vaga</button>
+                            </div>
+                            <div class="card">
+                                <h4>Operador de Reciclagem</h4>
+                                <p>EcoFort • SP</p>
+                                <button class="btn-card-outline">Ver vaga</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Ativa os ícones do Lucide
+        lucide.createIcons();
+
+        // --- JavaScript para Menu Mobile ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.getElementById('menu-btn');
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+
+            function toggleMenu() {
+                sidebar.classList.toggle('active');
+                overlay.classList.toggle('active');
+            }
+
+            menuBtn.addEventListener('click', toggleMenu);
+            overlay.addEventListener('click', toggleMenu);
+        });
+    </script>
 
 
 </body>
