@@ -4,20 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dashboard | Cooperativa</title>
-
-    <!-- CSS GERAL -->
     <link rel="stylesheet" href="css/index.css">
-    <link rel="stylesheet" href="css/dashboard_cooperativa.css">
 </head>
-
 <body>
-
     <div class="dashboard-layout">
-        
-        <!-- Overlay para fechar menu mobile -->
-        <div class="overlay" id="overlay"></div>
-
-        
+        <div class="overlay" id="overlay"></div>    
         <nav class="sidebar" id="sidebar">
             <div class="sidebar-header">
                 <span class="sidebar-header-title"><img src="assets/logo_rework-final.png" alt=""></span>
@@ -73,13 +64,8 @@
                 </li>
             </ul>
         </nav>
-
-        <!-- Wrapper de Conteúdo (Header + Main) -->
         <div class="content-wrapper">
-            
-            <!-- Header (Cabeçalho Superior) -->
             <header class="header-coop">
-                <!-- Botão Menu Mobile -->
                 <button class="header-menu-btn" id="menu-btn" aria-label="Abrir menu">
                     <i data-lucide="menu" style="width: 24px; height: 24px;"></i>
                 </button>
@@ -87,23 +73,15 @@
                 <div>
                     <img class="logo-mobile-coop" src="assets/logo_rework-final.png" alt="">
                 </div>
-                
-                <!-- Perfil do Usuário -->
                 <div class="user-avatar">
                     <span><a href="index.html">Log Out</a></span>
                 </div>
             </header>
-
-            <!-- Conteúdo da Página (rolável) -->
             <main class="main-content">
-                
-                <!-- Mensagem de Boas-vindas -->
                 <div class="page-header">
                     <h1>Bem-vinda, Olivia!</h1>
                     <p>Aqui está a visão geral da empresa.</p>
                 </div>
-
-                <!-- 1. Cartões de Métricas (Stats) -->
                 <div class="stats-grid">
                     <div class="stat-card">
                         <div class="stat-card-icon">
@@ -113,8 +91,7 @@
                             <p class="stat-card-info-title">Total Colaboradores</p>
                             <p class="stat-card-info-value">38</p>
                         </div>
-                    </div>
-                    
+                    </div>    
                     <div class="stat-card">
                         <div class="stat-card-icon green">
                             <i data-lucide="leaf"></i>
@@ -124,7 +101,6 @@
                             <p class="stat-card-info-value">412 <span>(-5%)</span></p>
                         </div>
                     </div>
-                    
                     <div class="stat-card">
                         <div class="stat-card-icon orange">
                             <i data-lucide="user-check"></i>
@@ -133,8 +109,7 @@
                             <p class="stat-card-info-title">Candidatos (Pend.)</p>
                             <p class="stat-card-info-value">3</p>
                         </div>
-                    </div>
-                    
+                    </div>     
                     <div class="stat-card">
                         <div class="stat-card-icon purple">
                             <i data-lucide="package"></i>
@@ -145,17 +120,11 @@
                         </div>
                     </div>
                 </div>
-                
-                <!-- 2. Grid Principal (Gráficos e Listas) -->
                 <div class="main-grid">
-
-                    <!-- Coluna 1 do Grid (Layout de 1200px) -->
                     <div class="main-grid-col-1">
                         <div class="content-card">
                             <h2 class="card-header">Colaboradores por Departamento</h2>
-                            <!-- GRÁFICO CSS 1: Barras -->
                             <div class="chart-container-bar">
-                                <!-- Dados: [210, 115, 95, 45, 60, 150] / Max: 210 -->
                                 <div class="bar-item">
                                     <span class="bar-label">Triagem</span>
                                     <div class="bar-wrapper"><div class="bar" style="width: 100%;">14</div></div>
@@ -185,9 +154,7 @@
     
                         <div class="content-card">
                             <h2 class="card-header">Métricas de Sustentabilidade (Uso de Água m³)</h2>
-                            <!-- GRÁFICO CSS 2: Barras (Verdes) -->
                             <div class="chart-container-bar">
-                                <!-- Dados: [520, 500, 530, 490, 470, 450, 430] / Max: 530 -->
                                 <div class="bar-item">
                                     <span class="bar-label">Jan</span>
                                     <div class="bar-wrapper"><div class="bar green" style="width: 98.1%;">520 m³</div></div>
@@ -215,15 +182,10 @@
                             </div>
                         </div>
                     </div>
-
-                    <!-- Coluna 2 do Grid (Layout de 1200px) -->
                     <div class="main-grid-col-2">
-                        
-                        <!-- NOVA SEÇÃO: Candidatos -->
                         <div class="content-card">
                             <h2 class="card-header">Candidatos Recentes</h2>
                             <ul class="list">
-
                                 <li class="list-item">
                                     <img src="https://placehold.co/40x40/f3e8ff/9c27b0?text=JS" class="list-item-avatar" alt="Avatar">
                                     <div class="list-item-info">
@@ -235,7 +197,6 @@
                                         <button class="approve" aria-label="Aprovar"><i data-lucide="check"></i></button>
                                     </div>
                                 </li>
-
                                 <li class="list-item">
                                     <img src="https://placehold.co/40x40/E8F1FD/1A73E8?text=FT" class="list-item-avatar" alt="Avatar">
                                     <div class="list-item-info">
@@ -247,7 +208,6 @@
                                         <button class="approve" aria-label="Aprovar"><i data-lucide="check"></i></button>
                                     </div>
                                 </li>
-
                                 <li class="list-item">
                                     <img src="https://placehold.co/40x40/EAF3EE/2E8B57?text=RB" class="list-item-avatar" alt="Avatar">
                                     <div class="list-item-info">
@@ -261,11 +221,8 @@
                                 </li>
                             </ul>
                         </div>
-                        
-                        <!-- Gráfico de Recursos -->
                         <div class="content-card">
                             <h2 class="card-header">Uso de Recursos</h2>
-                            <!-- GRÁFICO CSS 3: Rosca (Doughnut) -->
                             <div class="chart-container-doughnut">
                                 <div class="doughnut-chart"></div>
                                 <div class="doughnut-legend">
@@ -292,24 +249,7 @@
     </div>
 
     <script>
-        // Ativa os ícones do Lucide
-        lucide.createIcons();
-
-        // --- JavaScript para Menu Mobile ---
-        // (O JS dos gráficos foi removido)
-        document.addEventListener('DOMContentLoaded', () => {
-            const menuBtn = document.getElementById('menu-btn');
-            const sidebar = document.getElementById('sidebar');
-            const overlay = document.getElementById('overlay');
-
-            function toggleMenu() {
-                sidebar.classList.toggle('active');
-                overlay.classList.toggle('active');
-            }
-
-            menuBtn.addEventListener('click', toggleMenu);
-            overlay.addEventListener('click', toggleMenu);
-        });
+        lucide.createIcons()
     </script>
 </body>
 </html>
