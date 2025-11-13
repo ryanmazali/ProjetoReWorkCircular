@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReWork Circular | Transformando Impacto em Oportunidade</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-logo">   
+            <div class="logo">
+                <a class="a-logo" href="index.html">
+                    <img src="assets/logo_rework-final.png" alt="">
+                </a>
+            </div>
+            <nav class="menu" id="menu-principal">
+                <ul class="menu-items">
+                    <li class="menu-item"><a href="index.html">Home</a></li>
+                    <li class="menu-item"><a href="sobre.html">Sobre o Projeto</a></li>
+                    <li class="menu-item"><a href="faq.html">Dúvidas frequentes</a></li>
+                    <li class="menu-item"><a href="contato.html">Contato</a></li>
+                    <li class="menu-item"><a href="integrantes.html">Quem somos</a></li>
+                    <li class="menu-item"><a href="simulacao_cadastro.html">Simulação de Cadastro</a></li>
+                </ul>
+            </nav>
+            <button id="btn-menu" aria-label="Abrir Menu" aria-expanded="false" aria-controls="menu-principal">
+                &#9776; 
+            </button>           
+        </div>
+    </header>
+    <main id="coop">
+        <!-- HERO -->
+        <section class="hero-cadastro-coop">
+            <div class="container hero-content-coop">
+                <h1>Cadastro da Cooperativa</h1>
+                <p>
+                    Registre sua cooperativa na plataforma <strong>ReWork Circular</strong> 
+                    e veja como seria o funcionamento do painel de gestão em nossa simulação.
+                </p>
+            </div>
+        </section>
+        <!-- FORMULÁRIO -->
+        <section class="cadastro-coop">
+            <div class="form-coop-container">
+
+                <h2>Informações da Cooperativa</h2>
+
+                <form id="formCooperativa">
+
+                    <div class="form-group">
+                        <label for="nomeCoop">Nome da Cooperativa</label>
+                        <input type="text" id="nomeCoop" placeholder="Ex: Cooperativa Verde Vida" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cnpj">CNPJ</label>
+                        <input type="text" id="cnpj" placeholder="00.000.000/0001-00" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emailCoop">E-mail</label>
+                        <input type="email" id="emailCoop" placeholder="contato@cooperativa.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefone">Telefone</label>
+                        <input type="text" id="telefone" placeholder="(11) 90000-0000" required>
+                    </div>
+
+                    <h2 class="subtitulo">Localização</h2>
+
+                    <div class="form-group">
+                        <label for="endereco">Endereço</label>
+                        <input type="text" id="endereco-coop" placeholder="Rua, número, bairro" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cidade">Cidade</label>
+                        <input type="text" id="cidade" placeholder="Ex: São Paulo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="estado">Estado</label>
+                        <select id="estado" required>
+                            <option value="">Selecione</option>
+                            <option value="SP">SP</option>
+                            <option value="RJ">RJ</option>
+                            <option value="MG">MG</option>
+                            <option value="ES">ES</option>
+                        </select>
+                    </div>
+                    <h2 class="subtitulo">Operação</h2>
+                    <div class="form-group">
+                        <label for="areaAtuacao">Área de atuação</label>
+                        <select id="areaAtuacao" required>
+                            <option value="">Selecione</option>
+                            <option>Coleta seletiva</option>
+                            <option>Triagem</option>
+                            <option>Reaproveitamento</option>
+                            <option>Logística reversa</option>
+                            <option>Outros</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="qtdMembros">Quantidade de membros</label>
+                        <input type="number" id="qtdMembros" placeholder="Ex: 20" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary coop-btn-submit">
+                        Concluir cadastro
+                    </button>
+
+                </form>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="container footer-content">   
+            <div class="footer-info">
+                <img src="assets/logo_rework-final.png" alt="Logo ReWork Circular" class="footer-logo">
+                <p>
+                    ReWork Circular é uma plataforma que conecta trabalhadores requalificados, cooperativas e empresas sustentáveis, promovendo oportunidades e impacto socioambiental positivo.
+                </p>
+            </div> 
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 ReWork Circular — Todos os direitos reservados.</p>
+            <p>Desenvolvido por <strong>Ryan Mazali</strong>, <strong>Diego Paulino</strong> e <strong>Guilherme Dabul</strong> — FIAP</p>
+        </div>
+    </footer>
+    <script src="js/formlogin.js"></script>
+</body>
+</html>

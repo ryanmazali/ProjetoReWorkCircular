@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
     })
 })
 
+console.log("MAIN.JS CARREGADO NA PÁGINA:", location.pathname);
 
 
 // FAQ SIMPLES
@@ -134,14 +135,3 @@ form.addEventListener("submit", (event) => {
 })
 
 
-document.getElementById("formUsuario").addEventListener("submit", function(e) {
-    e.preventDefault()
-    window.location.href = "dashboard_usuario.html"
-})
-
-document.querySelectorAll(".app-nav li").forEach(li => {
-    li.addEventListener("click", () => {
-        document.querySelectorAll(".app-nav li").forEach(a => a.classList.remove("active"))
-        li.classList.add("active")
-    })
-})

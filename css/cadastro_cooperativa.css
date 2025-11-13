@@ -1,0 +1,124 @@
+/* ====================================
+   DEGRADÊ AZUL TECNOLÓGICO
+==================================== */
+/* body {
+    background: linear-gradient(180deg, #eaf3ff 0%, #d7e9ff 40%, #cfe2ff 100%);
+    background-attachment: fixed;
+} */
+
+/* ====================================
+   HERO
+==================================== */
+
+#main{
+    background: linear-gradient(180deg, #eaf3ff 0%, #d7e9ff 40%, #cfe2ff 100%);
+    background-attachment: fixed;
+}
+.hero-cadastro-coop {
+    padding: calc(4.375rem + 2rem) 2rem 2rem;
+    text-align: center;
+}
+
+.hero-cadastro-coop h1 {
+    font-size: 2rem;
+    color: var(--azul-tech);
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.hero-cadastro-coop p {
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+    color: var(--dark);
+}
+
+/* ====================================
+   FORMULÁRIO
+==================================== */
+.cadastro-coop {
+    padding: 2rem 1.5rem 4rem;
+}
+
+.form-coop-container {
+    max-width: 500px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 2rem 1.5rem;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+.form-coop-container h2 {
+    color: var(--azul-tech);
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+}
+
+.subtitulo {
+    margin-top: 2rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.1rem;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+    color: var(--dark);
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    padding: 0.9rem;
+    border-radius: 10px;
+    border: 1.5px solid #c5d6e8;
+    background-color: #f7fbff;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--azul-tech);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.15);
+}
+
+/* BOTÃO */
+.coop-btn-submit {
+    width: 100%;
+    margin-top: 1rem;
+    padding: 1rem;
+    font-size: 1rem;
+    border-radius: 10px;
+    background: var(--azul-tech);
+    color: var(--branco);
+    font-weight: 600;
+    border: none;
+    transition: .3s ease;
+}
+
+.coop-btn-submit:hover {
+    background: #1558b0;
+    transform: scale(1.03);
+}
+
+/* ====================================
+   RESPONSIVIDADE
+==================================== */
+@media (min-width: 810px) {
+    .hero-cadastro-coop h1 {
+        font-size: 2.4rem;
+    }
+
+    .form-coop-container {
+        padding: 2.5rem;
+        max-width: 540px;
+    }
+}

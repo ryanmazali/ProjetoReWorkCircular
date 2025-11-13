@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | Cooperativa</title>
+
+    <!-- CSS GERAL -->
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/dashboard_cooperativa.css">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+        
+        <!-- Overlay para fechar menu mobile -->
+        <div class="overlay" id="overlay"></div>
+
+        
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <span class="sidebar-header-title"><img src="assets/logo_rework-final.png" alt=""></span>
+            </div>
+            
+            <ul class="sidebar-nav">
+                <li>
+                    <a href="#" class="sidebar-link active">
+                        <i data-lucide="layout-dashboard"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="sidebar-link">
+                        <i data-lucide="users"></i>
+                        <span>Colaboradores</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="sidebar-link">
+                        <i data-lucide="user-check"></i>
+                        <span>Candidatos</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="sidebar-link">
+                        <i data-lucide="package"></i>
+                        <span>Recursos</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="sidebar-link">
+                        <i data-lucide="leaf"></i>
+                        <span>Sustentabilidade</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <ul class="sidebar-footer">
+                <li>
+                    <a href="#" class="sidebar-link">
+                        <i data-lucide="settings"></i>
+                        <span>Configurações</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="sidebar-link">
+                        <i data-lucide="log-out"></i>
+                        <span>Log Out</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Wrapper de Conteúdo (Header + Main) -->
+        <div class="content-wrapper">
+            
+            <!-- Header (Cabeçalho Superior) -->
+            <header class="header-coop">
+                <!-- Botão Menu Mobile -->
+                <button class="header-menu-btn" id="menu-btn" aria-label="Abrir menu">
+                    <i data-lucide="menu" style="width: 24px; height: 24px;"></i>
+                </button>
+                
+                <h2 class="header-coop-title">Dashboard</h2>
+                
+                <!-- Perfil do Usuário -->
+                <div class="user-avatar">
+                    <span>OW</span>
+                </div>
+            </header>
+
+            <!-- Conteúdo da Página (rolável) -->
+            <main class="main-content">
+                
+                <!-- Mensagem de Boas-vindas -->
+                <div class="page-header">
+                    <h1>Bem-vinda, Olivia!</h1>
+                    <p>Aqui está a visão geral da empresa.</p>
+                </div>
+
+                <!-- 1. Cartões de Métricas (Stats) -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-card-icon">
+                            <i data-lucide="users"></i>
+                        </div>
+                        <div class="stat-card-info">
+                            <p class="stat-card-info-title">Total Colaboradores</p>
+                            <p class="stat-card-info-value">1,275</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-icon green">
+                            <i data-lucide="leaf"></i>
+                        </div>
+                        <div class="stat-card-info">
+                            <p class="stat-card-info-title">Emissão de CO2 (T)</p>
+                            <p class="stat-card-info-value">412 <span>(-5%)</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-icon orange">
+                            <i data-lucide="user-check"></i>
+                        </div>
+                        <div class="stat-card-info">
+                            <p class="stat-card-info-title">Candidatos (Pend.)</p>
+                            <p class="stat-card-info-value">18</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card-icon purple">
+                            <i data-lucide="package"></i>
+                        </div>
+                        <div class="stat-card-info">
+                            <p class="stat-card-info-title">Recursos Ativos</p>
+                            <p class="stat-card-info-value">8,420</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 2. Grid Principal (Gráficos e Listas) -->
+                <div class="main-grid">
+
+                    <!-- Coluna 1 do Grid (Layout de 1200px) -->
+                    <div class="main-grid-col-1">
+                        <div class="content-card">
+                            <h2 class="card-header">Colaboradores por Departamento</h2>
+                            <!-- GRÁFICO CSS 1: Barras -->
+                            <div class="chart-container-bar">
+                                <!-- Dados: [210, 115, 95, 45, 60, 150] / Max: 210 -->
+                                <div class="bar-item">
+                                    <span class="bar-label">Engenharia</span>
+                                    <div class="bar-wrapper"><div class="bar" style="width: 100%;">210</div></div>
+                                </div>
+                                <div class="bar-item">
+                                    <span class="bar-label">Marketing</span>
+                                    <div class="bar-wrapper"><div class="bar" style="width: 54.7%;">115</div></div>
+                                </div>
+                                <div class="bar-item">
+                                    <span class="bar-label">Vendas</span>
+                                    <div class="bar-wrapper"><div class="bar" style="width: 45.2%;">95</div></div>
+                                </div>
+                                <div class="bar-item">
+                                    <span class="bar-label">RH</span>
+                                    <div class="bar-wrapper"><div class="bar" style="width: 21.4%;">45</div></div>
+                                </div>
+                                <div class="bar-item">
+                                    <span class="bar-label">Financeiro</span>
+                                    <div class="bar-wrapper"><div class="bar" style="width: 28.5%;">60</div></div>
+                                </div>
+                                <div class="bar-item">
+                                    <span class="bar-label">Operações</span>
+                                    <div class="bar-wrapper"><div class="bar" style="width: 71.4%;">150</div></div>
+                                </div>
+                            </div>
+                        </div>
+    
+                        <div class="content-card">
+                            <h2 class="card-header">Métricas de Sustentabilidade (Uso de Água m³)</h2>
+                            <!-- GRÁFICO CSS 2: Barras (Verdes) -->
+                            <div class="chart-container-bar">
+                                <!-- Dados: [520, 500, 530, 490, 470, 450, 430] / Max: 530 -->
+                                <div class="bar-item">
+                                    <span class="bar-label">Jan</span>
+                                    <div class="bar-wrapper"><div class="bar green" style="width: 98.1%;">520 m³</div></div>
+                                </div>
+                                <div class="bar-item">
+                                    <span class="bar-label">Fev</span>
+                                    <div class="bar-wrapper"><div class="bar green" style="width: 94.3%;">500 m³</div></div>
+                                </div>
+                                <div class="bar-item">
+                                    <span class="bar-label">Mar</span>
+                                    <div class="bar-wrapper"><div class="bar green" style="width: 100%;">530 m³</div></div>
+                                </div>
+                                <div class="bar-item">
+                                    <span class="bar-label">Abr</span>
+                                    <div class="bar-wrapper"><div class="bar green" style="width: 92.4%;">490 m³</div></div>
+                                </div>
+                                <div class="bar-item">
+                                    <span class="bar-label">Mai</span>
+                                    <div class="bar-wrapper"><div class="bar green" style="width: 88.6%;">470 m³</div></div>
+                                </div>
+                                <div class="bar-item">
+                                    <span class="bar-label">Jun</span>
+                                    <div class="bar-wrapper"><div class="bar green" style="width: 84.9%;">450 m³</div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna 2 do Grid (Layout de 1200px) -->
+                    <div class="main-grid-col-2">
+                        
+                        <!-- NOVA SEÇÃO: Candidatos -->
+                        <div class="content-card">
+                            <h2 class="card-header">Candidatos Recentes</h2>
+                            <ul class="list">
+                                <!-- <li class="list-item">
+                                    <img src="https://placehold.co/40x40/E8F1FD/1A73E8?text=AM" class="list-item-avatar" alt="Avatar">
+                                    <div class="list-item-info">
+                                        <p class="list-item-name">Ana Martins</p>
+                                        <p class="list-item-role">Auxiliar de Triagem • 2 anos de experiência</p>
+                                    </div>
+                                    <div class="list-item-actions">
+                                        <button class="reject" aria-label="Rejeitar"><i data-lucide="x"></i></button>
+                                        <button class="approve" aria-label="Aprovar"><i data-lucide="check"></i></button>
+                                    </div>
+                                </li>
+
+                                <li class="list-item">
+                                    <img src="https://placehold.co/40x40/EAF3EE/2E8B57?text=CP" class="list-item-avatar" alt="Avatar">
+                                    <div class="list-item-info">
+                                        <p class="list-item-name">Carlos Pereira</p>
+                                        <p class="list-item-role">Operador de Prensa • Reciclagem de Plásticos</p>
+                                    </div>
+                                    <div class="list-item-actions">
+                                        <button class="reject" aria-label="Rejeitar"><i data-lucide="x"></i></button>
+                                        <button class="approve" aria-label="Aprovar"><i data-lucide="check"></i></button>
+                                    </div>
+                                </li> -->
+
+                                <li class="list-item">
+                                    <img src="https://placehold.co/40x40/f3e8ff/9c27b0?text=JS" class="list-item-avatar" alt="Avatar">
+                                    <div class="list-item-info">
+                                        <p class="list-item-name">Julia Santos</p>
+                                        <p class="list-item-role">Coletora • Resíduos Sólidos Urbanos</p>
+                                    </div>
+                                    <div class="list-item-actions">
+                                        <button class="reject" aria-label="Rejeitar"><i data-lucide="x"></i></button>
+                                        <button class="approve" aria-label="Aprovar"><i data-lucide="check"></i></button>
+                                    </div>
+                                </li>
+
+                                <li class="list-item">
+                                    <img src="https://placehold.co/40x40/E8F1FD/1A73E8?text=FT" class="list-item-avatar" alt="Avatar">
+                                    <div class="list-item-info">
+                                        <p class="list-item-name">Fábio Torres</p>
+                                        <p class="list-item-role">Motorista • Coleta Seletiva e Logística Reversa</p>
+                                    </div>
+                                    <div class="list-item-actions">
+                                        <button class="reject" aria-label="Rejeitar"><i data-lucide="x"></i></button>
+                                        <button class="approve" aria-label="Aprovar"><i data-lucide="check"></i></button>
+                                    </div>
+                                </li>
+
+                                <li class="list-item">
+                                    <img src="https://placehold.co/40x40/EAF3EE/2E8B57?text=RB" class="list-item-avatar" alt="Avatar">
+                                    <div class="list-item-info">
+                                        <p class="list-item-name">Renata Barros</p>
+                                        <p class="list-item-role">Assistente de Gestão • Indicadores ESG e Relatórios</p>
+                                    </div>
+                                    <div class="list-item-actions">
+                                        <button class="reject" aria-label="Rejeitar"><i data-lucide="x"></i></button>
+                                        <button class="approve" aria-label="Aprovar"><i data-lucide="check"></i></button>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Gráfico de Recursos -->
+                        <div class="content-card">
+                            <h2 class="card-header">Uso de Recursos</h2>
+                            <!-- GRÁFICO CSS 3: Rosca (Doughnut) -->
+                            <div class="chart-container-doughnut">
+                                <div class="doughnut-chart"></div>
+                                <div class="doughnut-legend">
+                                    <div class="legend-item">
+                                        <span class="legend-color" style="background-color: var(--azul-tech);"></span>
+                                        <span>Escritórios</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="legend-color" style="background-color: var(--verde-principal);"></span>
+                                        <span>Servidores</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="legend-color" style="background-color: #639778;"></span>
+                                        <span>Transporte</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Ativa os ícones do Lucide
+        lucide.createIcons();
+
+        // --- JavaScript para Menu Mobile ---
+        // (O JS dos gráficos foi removido)
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.getElementById('menu-btn');
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+
+            function toggleMenu() {
+                sidebar.classList.toggle('active');
+                overlay.classList.toggle('active');
+            }
+
+            menuBtn.addEventListener('click', toggleMenu);
+            overlay.addEventListener('click', toggleMenu);
+        });
+    </script>
+</body>
+</html>

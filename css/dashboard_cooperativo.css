@@ -1,0 +1,472 @@
+.dashboard-layout {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+        }
+        
+        /* --- Barra Lateral (Mobile: Oculta por padrão) --- */
+        /* MUDANÇA: Fundo branco e suave */
+        .sidebar {
+            position: fixed; /* Fixa para cobrir a tela */
+            top: 0;
+            left: 0;
+            width: 260px;
+            height: 100vh;
+            background-color: var(--branco); /* MUDADO de --dark para --branco */
+            color: var(--verde-principal); /* MUDADO de --branco para --dark */
+            display: flex;
+            flex-direction: column;
+            padding: 24px;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+            z-index: 1000;
+            border-right: 1px solid var(--verde-principal); /* Adiciona uma borda suave */
+        }
+
+        .sidebar.active {
+            transform: translateX(0);
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--azul-claro); /* MUDADO de --cinza */
+        }
+        .sidebar-header .lucide {
+            color: var(--azul-tech);
+        }
+        .sidebar-header-title {
+            /* font-size: 1.25rem; */ /* Removido - não é mais texto */
+            /* font-weight: 700; */ /* Removido - não é mais texto */
+            flex: 1; /* Adicionado para que o container do logo ocupe o espaço */
+        }
+
+        /* NOVO: CSS para manter o logo proporcional */
+        .sidebar-header-title img {
+            max-width: 100%;   /* Garante que o logo não ultrapasse o container */
+            max-height: 50px;  /* Define uma altura máxima (ajuste se precisar) */
+            height: auto;      /* Mantém a proporção da imagem */
+            display: block;    /* Remove espaços extras em linha */
+        }
+
+        .sidebar-nav {
+            margin-top: 24px;
+            flex: 1;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 10px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: background-color 0.2s;
+            color: var(--cinza); /* MUDANÇA: Cor do link padrão */
+        }
+        .sidebar-link:hover {
+            background-color: var(--azul-claro); /* MUDADO */
+            color: var(--azul-tech);
+        }
+        .sidebar-link.active {
+            background-color: var(--azul-tech);
+            color: var(--branco); /* Texto do link ativo branco */
+        }
+        .sidebar-link.active .lucide {
+            color: var(--branco); /* Ícone do link ativo branco */
+        }
+
+
+        .sidebar-footer {
+            margin-top: auto;
+        }
+
+        /* --- Overlay (para fechar menu mobile) --- */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+        .overlay.active {
+            display: block;
+        }
+
+        /* --- Wrapper de Conteúdo (Header + Main) --- */
+        .content-wrapper {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header (Cabeçalho Superior) */
+        .header-coop {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            background-color: var(--branco);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            z-index: 100;
+        }
+        
+        .header-menu-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--dark);
+        }
+        
+        .header-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--azul-claro);
+            color: var(--azul-tech);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            border: 2px solid var(--azul-tech);
+        }
+
+        /* Conteúdo Principal (Mobile: 1 Coluna) */
+        .main-content {
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .page-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+        .page-header p {
+            font-size: 1rem;
+            color: var(--cinza);
+            margin-top: 4px;
+        }
+
+        /* Grid de Métricas */
+        .stats-grid {
+            margin-top: 24px;
+            display: grid;
+            grid-template-columns: 1fr; /* 1 coluna no mobile */
+            gap: 16px;
+        }
+        
+        /* Grid de Conteúdo Principal */
+        .main-grid {
+            margin-top: 24px;
+            display: grid;
+            grid-template-columns: 1fr; /* 1 coluna no mobile */
+            gap: 16px;
+        }
+
+    
+        
+        .stat-card {
+            background-color: var(--branco);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .stat-card-icon {
+            padding: 12px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(46,139,87,0.15);
+        }
+        .stat-card-icon .lucide {
+            color: var(--verde-escuro);
+        }
+        .stat-card-icon.green { background-color: #eaf3ee; }
+        .stat-card-icon.green .lucide { color: var(--verde-principal); }
+        .stat-card-icon.orange { background-color: #fff4e6; }
+        .stat-card-icon.orange .lucide { color: #ff9800; }
+        .stat-card-icon.purple { background-color: #f3e8ff; }
+        .stat-card-icon.purple .lucide { color: #9c27b0; }
+        
+        .stat-card-info-title {
+            color: var(--cinza);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        .stat-card-info-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .stat-card-info-value span {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--verde-principal);
+        }
+        
+        /* Cards de Gráfico e Lista */
+        .content-card {
+            background-color: var(--branco);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .card-header {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        /* ========================================
+           NOVOS ESTILOS: Gráficos em CSS Puro
+        ======================================== */
+        
+        /* Usado para os gráficos de barra (Colaboradores e Sustentabilidade) */
+        .chart-container-bar {
+            margin-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            height: 250px; /* Altura fixa original */
+            justify-content: space-around;
+        }
+        .bar-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .bar-label {
+            font-size: 0.875rem;
+            color: var(--cinza);
+            flex-basis: 70px; /* Largura fixa do rótulo */
+            flex-shrink: 0;
+            text-align: right;
+        }
+        .bar-wrapper {
+            flex: 1;
+            background-color: var(--fundo-claro);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .bar {
+            height: 22px;
+            background-color: var(--verde-principal);
+            box-shadow: 0 2px 4px rgba(46, 139, 87, 0.25);
+            border-radius: 4px;
+            padding: 0 8px;
+            color: var(--branco);
+            font-size: 0.75rem;
+            font-weight: 500;
+            line-height: 22px;
+            white-space: nowrap;
+            min-width: 25px; /* Garante que valores pequenos sejam visíveis */
+        }
+        .bar.green {
+            background-color: var(--verde-principal);
+            box-shadow: 0 2px 4px rgba(46, 139, 87, 0.2);
+        }
+
+        /* Usado para o gráfico de rosca (Recursos) */
+        .chart-container-doughnut {
+            margin-top: 16px;
+            height: 250px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+        .doughnut-chart {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            position: relative;
+            /* A mágica: Dados [45, 30, 15, 10]
+               Azul: 0% a 45%
+               Verde: 45% a 75% (45+30)
+               Amarelo: 75% a 90% (75+15)
+               Cinza: 90% a 100% (90+10)
+            */
+            background: conic-gradient(
+                var(--verde-principal) 0% 40%,
+                var(--verde-escuro) 40% 65%,
+                #639778 65% 85%,
+                var(--cinza) 85% 100%
+            );
+        }
+        /* O "buraco" no meio */
+        .doughnut-chart::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 65%;
+            height: 65%;
+            background-color: var(--branco);
+            border-radius: 50%;
+        }
+        .doughnut-legend {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.875rem;
+        }
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .main
+
+        /* Lista (Novos Colaboradores / Candidatos) */
+        .list {
+            margin-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .list-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .list-item-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .list-item-info {
+            flex: 1;
+        }
+        .list-item-name {
+            font-weight: 600;
+        }
+        .list-item-role {
+            font-size: 0.875rem;
+            color: var(--cinza);
+        }
+        
+        .list-item-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .list-item-actions button {
+            background: none;
+            border: none;
+            padding: 6px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .list-item-actions button.approve { color: var(--verde-principal); }
+        .list-item-actions button.reject { color: #D32F2F; }
+        .list-item-actions button:hover { background-color: var(--fundo-claro); }
+        
+
+        /* ========================================
+        3. ESTILOS DE DESKTOP (Min-width: 800px)
+        ========================================
+        */
+        @media (min-width: 800px) {
+            
+            /* Transforma a sidebar de 'fixed' para 'static' */
+            .sidebar {
+                position: static;
+                transform: translateX(0);
+                width: 260px;
+                flex-shrink: 0;
+                /* MUDANÇA: Remove fundos escuros, mantém o branco */
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            }
+
+            /* Esconde o botão hamburguer e o overlay */
+            .header-menu-btn, .overlay {
+                display: none;
+            }
+
+            .content-wrapper {
+                flex: 1;
+                height: 100vh; /* Para travar o header e rolar o main */
+            }
+
+            /* Header de desktop */
+            .header-coop {
+                display: none;
+                padding: 16px 32px;
+                flex-shrink: 0; /* Impede o header de encolher */
+            }
+
+            .header-coop-title {
+                display: none; /* Esconde o título no desktop, opcional */
+            }
+
+            /* Área de conteúdo principal rolável */
+            .main-content {
+                padding: 24px 32px;
+                flex: 1; /* Ocupa o espaço restante */
+                overflow-y: auto; /* Apenas esta área rola */
+            }
+
+            /* Grid de Métricas com 2 colunas */
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            /* Grid Principal com 2 colunas */
+            .main-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        /* Breakpoint maior para 4 colunas de stats e layout 2/3 + 1/3 */
+        @media (min-width: 1200px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .main-grid {
+                grid-template-columns: 2fr 1fr; /* Coluna 1 (2/3) | Coluna 2 (1/3) */
+            }
+            
+            /* Agrupando os 2 primeiros gráficos na coluna 1 */
+            .main-grid-col-1 {
+                grid-column: 1 / 2;
+                display: flex;
+                flex-direction: column;
+                gap: 24px;
+            }
+            
+            /* Agrupando as 2 listas na coluna 2 */
+            .main-grid-col-2 {
+                grid-column: 2 / 3;
+                display: flex;
+                flex-direction: column;
+                gap: 24px;
+            }
+        }
