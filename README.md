@@ -57,7 +57,7 @@ O ReWork Circular surgiu para resolver desafios reais enfrentados nas cooperativ
 - Ausência de padronização em operações como triagem e logística reversa  
 
 ### **O que o ReWork oferece**
-✔ Capacitação por meio de cursos simulados  
+✔ Capacitação por meio de cursos  
 ✔ Dashboard com métricas ambientais  
 ✔ Gestão de colaboradores e candidatos  
 ✔ Conteúdo alinhado às ODS da ONU  
@@ -82,7 +82,6 @@ Cada ODS possui uma explicação detalhada dentro da página dedicada **ods.html
 
 ## 📂 Estrutura de Pastas do Projeto
 
-```text
 ProjetoReWorkCircular/
 │
 ├── index.html                     # Página inicial
@@ -123,6 +122,8 @@ ProjetoReWorkCircular/
 │
 └── /js
     └── main.js        # Menu mobile, validações, FAQ e redirecionamentos
+
+---
 
 ## ▶️ Como abrir o projeto
 Nenhuma instalação é necessária.
