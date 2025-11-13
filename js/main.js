@@ -1,3 +1,4 @@
+//Menu hamburguer
 document.addEventListener('DOMContentLoaded', () => {
     const btnMenu = document.getElementById('btn-menu')
     const menu = document.getElementById('menu-principal')
@@ -19,20 +20,14 @@ document.addEventListener('DOMContentLoaded', () => {
     })
 })
 
-console.log("MAIN.JS CARREGADO NA PÁGINA:", location.pathname);
 
-
-// FAQ SIMPLES
+// FAQ 
 const faqItems = document.querySelectorAll(".faq-item");
 
 faqItems.forEach(item => {
   const question = item.querySelector(".faq-question");
   const answer = item.querySelector(".faq-answer");
-
-  // Garante que todas as respostas comecem escondidas
   answer.style.display = "none";
-
-  
   question.addEventListener("click", () => {
     const isOpen = answer.style.display === "block";
     
@@ -43,6 +38,8 @@ faqItems.forEach(item => {
 })
 
 
+
+// Formulário de contato
 const inputNome = document.querySelector('#nome')
 const inputAssunto = document.querySelector('#assunto')
 const inputMensagem = document.querySelector('#mensagem') 
@@ -88,7 +85,7 @@ function validateForm() {
 }
 
 
-// Mostra/oculta o erro enquanto digita
+
 inputEmail.addEventListener("input", (event) => {
     const isValid = regexEmail.test(event.target.value.trim())
     if (isValid) {
@@ -98,7 +95,7 @@ inputEmail.addEventListener("input", (event) => {
     }
 })
 
-// Remove mensagem ao sair do campo (blur)
+
 inputEmail.addEventListener("blur", () => {
     const value = inputEmail.value.trim()
     if (value === "" || regexEmail.test(value)) {
