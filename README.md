@@ -79,7 +79,7 @@ As páginas do projeto apresentam que o ReWork Circular contribui com:
 Cada ODS possui uma explicação detalhada dentro da página dedicada **ods.html**.
 
 ---
-
+```text
 ## 📂 Estrutura de Pastas do Projeto
 
 ProjetoReWorkCircular/
@@ -122,6 +122,8 @@ ProjetoReWorkCircular/
 │
 └── /js
     └── main.js        # Menu mobile, validações, FAQ e redirecionamentos
+
+```
 
 ---
 
